@@ -550,7 +550,7 @@ $('rdl').onclick=function(){
 };
 $('rpr').onclick=function(){window.print();$('rmsg').textContent='Print dialog opened (you can also Save as PDF).'};
 
-// Sync portfolio data from Express + MongoDB backend
+// Sync portfolio data from Express + Supabase backend
 var B={projects:[],certificates:[],achievements:[],profile:null};
 async function syncFromBackend(){
  try{
@@ -660,7 +660,7 @@ function renderAdminDashboard(){
  var localMsgs=getLocalMessages();
  var allMsgs=admMessages.concat(localMsgs);
  var dbBadge=admHealth
-  ?(admHealth.dbConnected?'Backend: Online · MongoDB: Connected':(admHealth.dbConfigured?'Backend: Online · MongoDB: Connecting/Error':'Backend: Online · MongoDB: Not Configured (set MONGO_URI)'))
+  ?(admHealth.dbConnected?'Backend: Online · Supabase: Connected':(admHealth.dbConfigured?'Backend: Online · Supabase: Connecting/Error':'Backend: Online · Supabase: Not Configured'))
   :'Backend: Offline / Checking...';
  var tabs=[['projects','Projects'],['certs','Certificates'],['achievements','Achievements'],['profile','Profile'],['messages','Messages ('+allMsgs.length+')']];
  var h='<div class="dlg"><button class="btn x" id="acl">Close</button><h3>Admin Dashboard</h3>'
@@ -731,7 +731,7 @@ function bindAdminEvents(){
  $('acl').onclick=function(){ad.close()};
  $('admLogout').onclick=function(){localStorage.removeItem(TOKEN_KEY);admStatus='';renderLoginDialog('Logged out.')};
  $('admSeed').onclick=async function(){
-  admStatus='Syncing initial portfolio data to MongoDB...';renderAdminDashboard();
+  admStatus='Syncing initial portfolio data to Supabase...';renderAdminDashboard();
   try{
    var res=await fetch(getApiBase()+'/api/admin/seed',{method:'POST',headers:authHeaders()});
    if(res.status===401){localStorage.removeItem(TOKEN_KEY);renderLoginDialog('Session expired.');return}
